@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limo Nativo | Nuestra onda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Anton', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#111111',
+                            charcoal: '#1C1C1E',
+                            red: '#E61E2A',
+                            yellow: '#FFD100',
+                            green: '#84BD00',
+                            orange: '#FF6B00',
+                            cream: '#FFF9EC'
+                        }
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 2.5s infinite',
+                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .brush-bg {
+            clip-path: polygon(2% 4%, 98% 0%, 100% 96%, 0% 100%);
+        }
+        .sticker-shadow {
+            box-shadow: 6px 6px 0px #111111;
+        }
+        .sticker-shadow-yellow {
+            box-shadow: 6px 6px 0px #FFD100;
+        }
+        .sticker-shadow-sm {
+            box-shadow: 3px 3px 0px #111111;
+        }
+        .flame-pattern {
+            background-image: radial-gradient(circle at 50% 120%, rgba(230, 30, 42, 0.25), transparent 70%);
+        }
+        .hero-bg-jarras {
+            background-image: linear-gradient(to bottom, rgba(17, 17, 17, 0.82), rgba(27, 8, 10, 0.78), rgba(17, 17, 17, 0.92)), url('JARRAS-LIMO.JPEG');
+            background-size: cover;
+            background-position: center;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-brand-black text-white font-sans antialiased selection:bg-brand-yellow selection:text-brand-black">
+
+    <!-- =====================================================================
+    1. BARRA DE NAVEGADOR SIMULADA
+    ====================================================================== -->
+    <div id="browser-bar" class="sticky top-0 z-50 bg-zinc-900 border-b border-zinc-700 px-3 py-2 shadow-2xl">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
+            <div class="hidden sm:flex items-center gap-2 shrink-0">
+                <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+                <span class="w-3 h-3 rounded-full bg-yellow-400 inline-block"></span>
+                <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
+                <div class="ml-3 flex items-center gap-2 text-zinc-400 text-xs">
+                    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="hover:text-white p-1 rounded" title="Inicio">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    </button>
+                    <button onclick="location.reload()" class="hover:text-white p-1 rounded" title="Recargar">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex-1 flex items-center justify-between bg-zinc-800 border border-zinc-600 rounded-full px-3 sm:px-4 py-1.5 text-xs sm:text-sm">
+                <div class="flex items-center gap-2 truncate">
+                    <span class="text-brand-green shrink-0" title="Conexión segura">
+                        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
+                    </span>
+                    <input id="fake-url-input" type="text" readonly value="https://www.limonativo.pe/arma-tu-mesa" class="bg-transparent text-zinc-200 font-mono w-full focus:outline-none truncate select-all">
+                </div>
+                <span class="hidden md:inline-block bg-brand-yellow/20 text-brand-yellow text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ml-2 shrink-0">
+                    Campaña Oficial
+                </span>
+            </div>
+
+            <button onclick="copyFakeLink()" class="bg-brand-yellow hover:bg-yellow-300 active:scale-95 text-brand-black font-extrabold text-xs px-3 sm:px-4 py-1.5 rounded-full transition flex items-center gap-1.5 shrink-0 cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <span>Copiar Link</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-brand-yellow text-brand-black border-2 border-brand-black sticker-shadow rounded-2xl px-5 py-3 font-bold text-sm flex items-center gap-2 max-w-xs sm:max-w-sm">
+        <span class="text-lg">🌶️</span>
+        <span id="toast-msg">¡Enlace copiado al portapapeles!</span>
+    </div>
+
+    <!-- =====================================================================
+    2. NAVBAR DE MARCA
+    ====================================================================== -->
+    <header class="bg-brand-black/95 backdrop-blur border-b border-zinc-800 sticky top-[46px] sm:top-[50px] z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 group">
+                <img src="LOGO-LIMO.PNG" alt="Limo Nativo Logo" class="h-12 sm:h-14 w-auto object-contain rounded-xl transform -rotate-2 group-hover:rotate-0 transition">
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-zinc-300">
+                <a href="#mini-test" class="hover:text-brand-yellow transition">Mini-Test</a>
+                <a href="#niveles" class="hover:text-brand-yellow transition">Hasta cual aguantas</a>
+                <a href="#mesa-virtual" class="hover:text-brand-yellow transition">Mesa de patas</a>
+                <a href="#concurso" class="hover:text-brand-yellow transition">Super concurso</a>
+                <a href="#identidad" class="hover:text-brand-yellow transition">Nuestra onda</a>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="openJoinModal()" class="hidden sm:inline-flex text-xs font-extrabold border-2 border-brand-yellow text-brand-yellow hover:bg-brand-yellow hover:text-brand-black px-3.5 py-2 rounded-xl transition cursor-pointer">
+                    Tengo un código
+                </button>
+                <a href="#mini-test" class="bg-brand-red hover:bg-red-600 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl sticker-shadow-yellow transition transform hover:-translate-y-0.5">
+                    Hacer Test 🔥
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+    3. HERO SECTION (1ª SECCIÓN)
+    ====================================================================== -->
+    <section class="relative overflow-hidden hero-bg-jarras pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-zinc-800">
+        <div class="absolute inset-0 flame-pattern pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-brand-yellow text-brand-black font-black text-sm sm:text-base uppercase px-4 py-1.5 rounded-full mb-4 transform -rotate-1">
+                        <span>¿Ya sabes qué nivel eres? 🌶️</span>
+                    </div>
+
+                    <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.95] tracking-tight text-white mb-5">
+                        NO ES QUIÉN AGUANTA MÁS, <span class="text-brand-yellow underline decoration-brand-red decoration-4 underline-offset-8">¡ES QUIÉN LA PASA MEJOR!</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-zinc-200 font-medium max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Escaneaste el QR y llegaste al punto de encuentro. <strong class="text-brand-yellow">Descubre tu perfil de ají limo</strong>, genera tu código único y <strong class="text-white">arma la mesa de patas</strong> para ganar un banquete completo.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#mini-test" class="w-full sm:w-auto bg-brand-yellow hover:bg-yellow-300 text-brand-black font-black text-base sm:text-lg px-8 py-4 rounded-2xl sticker-shadow transition transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                            <span>DESCUBRIR MI NIVEL</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                        </a>
+
+                        <button onclick="openJoinModal()" class="w-full sm:w-auto bg-zinc-900 hover:bg-zinc-800 text-white border-2 border-zinc-600 hover:border-brand-yellow font-extrabold text-base px-6 py-4 rounded-2xl transition flex items-center justify-center gap-2 cursor-pointer">
+                            <span>🎟️ Unirme con código de un pata</span>
+                        </button>
+                    </div>
+
+                    <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs sm:text-sm font-semibold text-zinc-300">
+                        <span class="flex items-center gap-1.5"><span class="text-brand-green">✔</span> 100% Ají Limo Artesanal</span>
+                        <span class="flex items-center gap-1.5"><span class="text-brand-yellow">✔</span> Sin preservantes</span>
+                        <span class="flex items-center gap-1.5"><span class="text-brand-red">✔</span> 4 intensidades reales</span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="relative bg-brand-cream text-brand-black rounded-3xl p-6 sm:p-8 border-4 border-brand-black sticker-shadow-yellow transform rotate-1">
+                        <div class="flex items-center justify-between border-b-2 border-dashed border-zinc-300 pb-4 mb-5">
+                            <div>
+                                <span class="text-xs font-black uppercase tracking-wider text-brand-red">Dinámica Grupal</span>
+                                <h2 class="font-display text-2xl sm:text-3xl uppercase text-brand-black">Mesa de patas</h2>
+                            </div>
+                            <span id="hero-mesa-code" class="bg-brand-black text-brand-yellow font-mono font-black text-sm px-3 py-1.5 rounded-xl">
+                                #123455
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-4 gap-2 sm:gap-3 my-6 items-end">
+                            <div class="flex flex-col items-center group">
+                                <div class="w-full aspect-[3/4] bg-brand-green rounded-b-xl rounded-t-md border-2 border-brand-black relative flex flex-col items-center justify-between p-1.5 shadow-md group-hover:-translate-y-1 transition">
+                                    <div class="w-4/5 h-2.5 bg-brand-black rounded-t -mt-3"></div>
+                                    <span class="bg-brand-black text-white text-[8px] font-black px-1 rounded">LIMO</span>
+                                    <span class="font-display text-xs sm:text-sm text-brand-black tracking-wide">TRANQUI</span>
+                                    <span class="text-[10px]">🌶️</span>
+                                </div>
+                                <span class="text-[10px] font-extrabold mt-1.5 text-zinc-700">Suave</span>
+                            </div>
+
+                            <div class="flex flex-col items-center group">
+                                <div class="w-full aspect-[3/4] bg-brand-yellow rounded-b-xl rounded-t-md border-2 border-brand-black relative flex flex-col items-center justify-between p-1.5 shadow-md group-hover:-translate-y-1 transition">
+                                    <div class="w-4/5 h-2.5 bg-brand-black rounded-t -mt-3"></div>
+                                    <span class="bg-brand-black text-white text-[8px] font-black px-1 rounded">LIMO</span>
+                                    <span class="font-display text-xs sm:text-sm text-brand-black tracking-wide">SABROSA</span>
+                                    <span class="text-[10px]">🌶️🌶️</span>
+                                </div>
+                                <span class="text-[10px] font-extrabold mt-1.5 text-zinc-700">Medio</span>
+                            </div>
+
+                            <div class="flex flex-col items-center group">
+                                <div class="w-full aspect-[3/4] bg-brand-orange rounded-b-xl rounded-t-md border-2 border-brand-black relative flex flex-col items-center justify-between p-1.5 shadow-md group-hover:-translate-y-1 transition">
+                                    <div class="w-4/5 h-2.5 bg-brand-black rounded-t -mt-3"></div>
+                                    <span class="bg-brand-black text-white text-[8px] font-black px-1 rounded">LIMO</span>
+                                    <span class="font-display text-xs sm:text-sm text-white tracking-wide">ATREVIDA</span>
+                                    <span class="text-[10px]">🌶️🌶️🌶️</span>
+                                </div>
+                                <span class="text-[10px] font-extrabold mt-1.5 text-zinc-700">Fuerte</span>
+                            </div>
+
+                            <div class="flex flex-col items-center group">
+                                <div class="w-full aspect-[3/4] bg-brand-red rounded-b-xl rounded-t-md border-2 border-brand-black relative flex flex-col items-center justify-between p-1.5 shadow-md group-hover:-translate-y-1 transition">
+                                    <div class="w-4/5 h-2.5 bg-brand-black rounded-t -mt-3"></div>
+                                    <span class="bg-brand-black text-white text-[8px] font-black px-1 rounded">LIMO</span>
+                                    <span class="font-display text-xs sm:text-sm text-white tracking-wide">EXTREMA</span>
+                                    <span class="text-[9px]">🌶️🌶️🌶️🌶️</span>
+                                </div>
+                                <span class="text-[10px] font-extrabold mt-1.5 text-zinc-700">Fuego</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-zinc-900 text-white rounded-2xl p-3.5 text-xs sm:text-sm flex items-center justify-between gap-3">
+                            <p class="font-semibold">🏆 Completa tu mesa de patas y entra al <span class="text-brand-yellow font-bold">Super concurso</span>.</p>
+                            <a href="#mesa-virtual" class="bg-brand-yellow text-brand-black font-black px-3 py-2 rounded-xl shrink-0 hover:bg-yellow-300 transition">
+                                Ver Mesa
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+    4. MINI-TEST INTERACTIVO (2ª SECCIÓN)
+    ====================================================================== -->
+    <section id="mini-test" class="py-16 sm:py-24 bg-brand-cream text-brand-black border-b-4 border-brand-black">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="bg-brand-black text-brand-yellow font-black text-xs uppercase tracking-widest px-4 py-1.5 rounded-full">
+                    En 30 segundos
+                </span>
+                <h2 class="font-display text-4xl sm:text-6xl uppercase mt-3">
+                    Mini-Test de Picante
+                </h2>
+                <p class="text-zinc-700 font-medium mt-2">
+                    Responde 3 preguntas y asigna tu nivel directo a tu Mesa de patas.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-10 border-4 border-brand-black sticker-shadow space-y-8">
+                <div>
+                    <h3 class="font-display text-2xl uppercase mb-3">1. Cuando llega el pollo a la brasa, ¿qué haces?</h3>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <button type="button" onclick="setQuizAnswer(0, 1, this)" class="quiz-btn-0 text-left p-4 rounded-2xl border-2 border-brand-black font-bold hover:bg-brand-yellow/30 transition cursor-pointer">A) Le echo apenas una gotita.</button>
+                        <button type="button" onclick="setQuizAnswer(0, 2, this)" class="quiz-btn-0 text-left p-4 rounded-2xl border-2 border-brand-black font-bold hover:bg-brand-yellow/30 transition cursor-pointer">B) Baño mi presita con equilibrio.</button>
+                        <button type="button" onclick="setQuizAnswer(0, 3, this)" class="quiz-btn-0 text-left p-4 rounded-2xl border-2 border-brand-black font-bold hover:bg-brand-yellow/30 transition cursor-pointer">C) Pido doble ají sin pensarlo.</button>
+                        <button type="button" onclick="setQuizAnswer(0, 4, this)" class="quiz-btn-0 text-left p-4 rounded-2xl border-2 border-brand-black font-bold hover:bg-brand-yellow/30 transition cursor-pointer">D) Busco el ají más bravo de la mesa.</button>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-display text-2xl uppercase mb-3">2. Si un pata te reta a probar una cucharada:</h3>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <button type="button" onclick="setQuizAnswer(1, 1, this)" class="quiz-btn-1 text-left p-4 rounded-2xl border-2 border-brand-black font-bold hover:bg-brand-yellow/30 transition cursor-pointer">A) Paso, yo soy de disfrutar tranquilo.</button>
+                        <button type="button" onclick="setQuizAnswer(1, 2, this)" class="quiz-btn-1 text-left p-4 rounded-2xl border-2 border-brand-black font-bold hover:bg-brand-yellow/30 transition cursor-pointer">B) Le entro si tiene buen sabor.</button>
+                        <button type="button" onclick="setQuizAnswer(1, 3, this)" class="quiz-btn-1 text-left p-4 rounded-2xl border-2 border-brand-black font-bold hover:bg-brand-yellow/30 transition cursor-pointer">C) Acepto, pero con gaseosa cerca.</button>
+                        <button type="button" onclick="setQuizAnswer(1, 4, this)" class="quiz-btn-1 text-left p-4 rounded-2xl border-2 border-brand-black font-bold hover:bg-brand-yellow/30 transition cursor-pointer">D) De una, graben el momento.</button>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-display text-2xl uppercase mb-3">3. Tu apodo en la mancha es:</h3>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <button type="button" onclick="setQuizAnswer(2, 1, this)" class="quiz-btn-2 text-left p-4 rounded-2xl border-2 border-brand-black font-bold hover:bg-brand-yellow/30 transition cursor-pointer">A) El diplomático</button>
+                        <button type="button" onclick="setQuizAnswer(2, 2, this)" class="quiz-btn-2 text-left p-4 rounded-2xl border-2 border-brand-black font-bold hover:bg-brand-yellow/30 transition cursor-pointer">B) El fijo de siempre</button>
+                        <button type="button" onclick="setQuizAnswer(2, 3, this)" class="quiz-btn-2 text-left p-4 rounded-2xl border-2 border-brand-black font-bold hover:bg-brand-yellow/30 transition cursor-pointer">C) El que prende la mecha</button>
+                        <button type="button" onclick="setQuizAnswer(2, 4, this)" class="quiz-btn-2 text-left p-4 rounded-2xl border-2 border-brand-black font-bold hover:bg-brand-yellow/30 transition cursor-pointer">D) Candela pura</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 items-center">
+                    <input id="player-name-input" type="text" placeholder="Tu nombre o apodo (ej. Diego)" class="w-full sm:flex-1 px-4 py-3.5 rounded-2xl border-2 border-brand-black font-bold focus:outline-none focus:ring-2 focus:ring-brand-red">
+                    <button type="button" onclick="calculateQuiz()" class="w-full sm:w-auto bg-brand-red hover:bg-red-600 text-white font-black px-8 py-4 rounded-2xl sticker-shadow-sm transition cursor-pointer">
+                        Ver mi nivel 🔥
+                    </button>
+                </div>
+
+                <div id="quiz-result" class="hidden bg-brand-black text-white rounded-2xl p-6 border-2 border-brand-yellow">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-black uppercase text-brand-yellow">Resultado</span>
+                            <h4 id="quiz-result-title" class="font-display text-3xl uppercase mt-1"></h4>
+                            <p id="quiz-result-desc" class="text-sm text-zinc-300 mt-1"></p>
+                        </div>
+                        <a href="#mesa-virtual" class="bg-brand-yellow text-brand-black font-black px-5 py-3 rounded-xl shrink-0 text-center">
+                            Ver en Mesa de patas
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+    5. HASTA CUAL AGUANTAS
+    ====================================================================== -->
+    <section id="niveles" class="py-16 sm:py-24 bg-brand-black border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-brand-yellow font-black text-xs uppercase tracking-widest">Conoce a la mancha</span>
+                <h2 class="font-display text-4xl sm:text-6xl uppercase mt-2 mb-4">
+                    Hasta cual aguantas
+                </h2>
+                <p class="text-zinc-300 text-base sm:text-lg">
+                    Haz clic en cada frasco para ver con qué platos peruanos combina mejor y qué personalidad representa en tu grupo.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div onclick="selectLevelPreview('tranqui')" class="cursor-pointer bg-zinc-900 hover:bg-zinc-800/90 border-2 border-brand-green rounded-3xl p-6 transition transform hover:-translate-y-2 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-brand-green text-brand-black font-black text-xs px-3 py-1 rounded-full uppercase">Nivel 1</span>
+                            <span class="text-xl">🌶️</span>
+                        </div>
+                        <div class="w-24 h-28 mx-auto my-4 bg-brand-green rounded-b-2xl rounded-t-lg border-3 border-brand-black flex flex-col items-center justify-center shadow-lg group-hover:scale-105 transition">
+                            <span class="bg-brand-black text-white text-[9px] font-black px-1.5 py-0.5 rounded mb-1">LIMO NATIVO</span>
+                            <span class="font-display text-xl text-brand-black">TRANQUI</span>
+                            <span class="text-xs mt-1">🌶️</span>
+                        </div>
+                        <h3 class="font-display text-3xl uppercase text-brand-green text-center mt-2">TRANQUI</h3>
+                        <p class="text-white font-bold text-center text-sm mt-2">"El toque perfecto si recién empiezas."</p>
+                        <p class="text-zinc-400 text-xs text-center mt-3 leading-relaxed">
+                            Aroma fresco de ají limo verde con picor súper suave. Ideal para el pata que dice "yo le entro, pero poquito".
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-zinc-800 text-center">
+                        <span class="text-xs font-bold text-brand-green">Maridaje: Tequeños, papas fritas y ensaladas</span>
+                    </div>
+                </div>
+
+                <div onclick="selectLevelPreview('sabrosa')" class="cursor-pointer bg-zinc-900 hover:bg-zinc-800/90 border-2 border-brand-yellow rounded-3xl p-6 transition transform hover:-translate-y-2 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-brand-yellow text-brand-black font-black text-xs px-3 py-1 rounded-full uppercase">Nivel 2</span>
+                            <span class="text-xl">🌶️🌶️</span>
+                        </div>
+                        <div class="w-24 h-28 mx-auto my-4 bg-brand-yellow rounded-b-2xl rounded-t-lg border-3 border-brand-black flex flex-col items-center justify-center shadow-lg group-hover:scale-105 transition">
+                            <span class="bg-brand-black text-white text-[9px] font-black px-1.5 py-0.5 rounded mb-1">LIMO NATIVO</span>
+                            <span class="font-display text-xl text-brand-black">SABROSA</span>
+                            <span class="text-xs mt-1">🌶️🌶️</span>
+                        </div>
+                        <h3 class="font-display text-3xl uppercase text-brand-yellow text-center mt-2">SABROSA</h3>
+                        <p class="text-white font-bold text-center text-sm mt-2">"Sabor que siempre cae bien."</p>
+                        <p class="text-zinc-400 text-xs text-center mt-3 leading-relaxed">
+                            El equilibrio exacto entre sabor criollo y picante amigable. La fija que nunca falla en el centro de la mesa.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-zinc-800 text-center">
+                        <span class="text-xs font-bold text-brand-yellow">Maridaje: Pollo a la brasa, sanguchazos y salchipapas</span>
+                    </div>
+                </div>
+
+                <div onclick="selectLevelPreview('atrevida')" class="cursor-pointer bg-zinc-900 hover:bg-zinc-800/90 border-2 border-brand-orange rounded-3xl p-6 transition transform hover:-translate-y-2 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-brand-orange text-brand-black font-black text-xs px-3 py-1 rounded-full uppercase">Nivel 3</span>
+                            <span class="text-xl">🌶️🌶️🌶️</span>
+                        </div>
+                        <div class="w-24 h-28 mx-auto my-4 bg-brand-orange rounded-b-2xl rounded-t-lg border-3 border-brand-black flex flex-col items-center justify-center shadow-lg group-hover:scale-105 transition">
+                            <span class="bg-brand-black text-white text-[9px] font-black px-1.5 py-0.5 rounded mb-1">LIMO NATIVO</span>
+                            <span class="font-display text-xl text-white">ATREVIDA</span>
+                            <span class="text-xs mt-1">🌶️🌶️🌶️</span>
+                        </div>
+                        <h3 class="font-display text-3xl uppercase text-brand-orange text-center mt-2">ATREVIDA</h3>
+                        <p class="text-white font-bold text-center text-sm mt-2">"Con carácter, para los que buscan más intensidad."</p>
+                        <p class="text-zinc-400 text-xs text-center mt-3 leading-relaxed">
+                            Potente, cítrica y con personalidad. Para el pata que siempre pide extra ají en la pollería sin despeinarse.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-zinc-800 text-center">
+                        <span class="text-xs font-bold text-brand-orange">Maridaje: Anticuchos, parrillas y chicharrón</span>
+                    </div>
+                </div>
+
+                <div onclick="selectLevelPreview('extrema')" class="cursor-pointer bg-zinc-900 hover:bg-zinc-800/90 border-2 border-brand-red rounded-3xl p-6 transition transform hover:-translate-y-2 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-brand-red text-white font-black text-xs px-3 py-1 rounded-full uppercase">Nivel 4</span>
+                            <span class="text-lg">🌶️🌶️🌶️🌶️</span>
+                        </div>
+                        <div class="w-24 h-28 mx-auto my-4 bg-brand-red rounded-b-2xl rounded-t-lg border-3 border-brand-black flex flex-col items-center justify-center shadow-lg group-hover:scale-105 transition">
+                            <span class="bg-brand-black text-white text-[9px] font-black px-1.5 py-0.5 rounded mb-1">LIMO NATIVO</span>
+                            <span class="font-display text-xl text-white">EXTREMA</span>
+                            <span class="text-xs mt-1">🌶️🌶️🌶️🌶️</span>
+                        </div>
+                        <h3 class="font-display text-3xl uppercase text-brand-red text-center mt-2">EXTREMA</h3>
+                        <p class="text-white font-bold text-center text-sm mt-2">"Solo para valientes de verdad."</p>
+                        <p class="text-zinc-400 text-xs text-center mt-3 leading-relaxed">
+                            Explosión pura de ají limo. El reto de la mesa para quien presume aguante de acero.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-zinc-800 text-center">
+                        <span class="text-xs font-bold text-brand-red">Maridaje: Retos, alitas extremas y ceviche bravo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+    6. MESA DE PATAS
+    ====================================================================== -->
+    <section id="mesa-virtual" class="py-16 sm:py-24 bg-zinc-950 border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="bg-brand-yellow text-brand-black font-black text-xs uppercase px-3 py-1 rounded-full">En vivo</span>
+                    <h2 class="font-display text-4xl sm:text-5xl uppercase mt-3">Mesa de patas</h2>
+                    <p class="text-zinc-400 mt-2">Arma tu grupo y comparte tu código para completar los 4 asientos.</p>
+                </div>
+
+                <div class="bg-zinc-900 border-2 border-brand-yellow rounded-2xl px-5 py-3 flex items-center gap-4">
+                    <div>
+                        <span class="text-[11px] uppercase text-zinc-400 block font-bold">Código de mesa</span>
+                        <strong id="mesa-code-display" class="font-mono text-xl text-brand-yellow">#123455</strong>
+                    </div>
+                    <button onclick="copyMesaCode()" class="bg-brand-yellow text-brand-black font-extrabold text-xs px-3.5 py-2 rounded-xl hover:bg-yellow-300 transition cursor-pointer">
+                        Copiar
+                    </button>
+                </div>
+            </div>
+
+            <div id="mesa-seats" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8"></div>
+
+            <div class="bg-zinc-900 border border-zinc-700 rounded-3xl p-6 flex flex-col md:flex-row gap-4 items-stretch md:items-end">
+                <div class="flex-1">
+                    <label class="text-xs font-bold uppercase text-zinc-400 block mb-1.5">Nombre del pata</label>
+                    <input id="pata-name" type="text" placeholder="Ej. Valery" class="w-full bg-zinc-800 border border-zinc-600 rounded-xl px-4 py-3 text-sm font-semibold focus:outline-none focus:border-brand-yellow">
+                </div>
+                <div class="sm:w-56">
+                    <label class="text-xs font-bold uppercase text-zinc-400 block mb-1.5">Nivel</label>
+                    <select id="pata-level" class="w-full bg-zinc-800 border border-zinc-600 rounded-xl px-4 py-3 text-sm font-bold focus:outline-none focus:border-brand-yellow">
+                        <option value="TRANQUI">Tranqui 🌶️</option>
+                        <option value="SABROSA">Sabrosa 🌶️🌶️</option>
+                        <option value="ATREVIDA">Atrevida 🌶️🌶️🌶️</option>
+                        <option value="EXTREMA">Extrema 🌶️🌶️🌶️🌶️</option>
+                    </select>
+                </div>
+                <button onclick="addPataToMesa()" class="bg-brand-red hover:bg-red-600 text-white font-black px-6 py-3.5 rounded-xl transition cursor-pointer">
+                    + Sumar a la mesa
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+    7. SUPER CONCURSO
+    ====================================================================== -->
+    <section id="concurso" class="py-16 sm:py-24 bg-brand-black border-b border-zinc-800 relative overflow-hidden">
+        <div class="absolute inset-0 flame-pattern pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="bg-brand-red text-white font-black text-xs uppercase tracking-widest px-4 py-1.5 rounded-full">
+                    Premios Oficiales
+                </span>
+                <h2 class="font-display text-4xl sm:text-6xl uppercase mt-3 text-brand-yellow">
+                    Super concurso
+                </h2>
+                <p class="text-zinc-300 text-base sm:text-lg mt-3">
+                    Completa tu <strong class="text-white">Mesa de patas</strong> con tus 4 amigos y entra al sorteo por el gran premio para toda tu mancha.
+                </p>
+            </div>
+
+            <div class="bg-brand-cream text-brand-black rounded-3xl p-6 sm:p-10 border-4 border-brand-black sticker-shadow-yellow max-w-4xl mx-auto mb-10">
+                <div class="grid md:grid-cols-12 gap-6 items-center">
+                    <div class="md:col-span-8">
+                        <span class="bg-brand-black text-brand-yellow font-black text-xs uppercase px-3 py-1 rounded-full">
+                            Gran Premio
+                        </span>
+                        <h3 class="font-display text-3xl sm:text-4xl uppercase mt-3 mb-2">
+                            Banquete completo + Caja Personalizada Limo Nativo
+                        </h3>
+                        <p class="text-zinc-700 font-medium text-sm sm:text-base leading-relaxed">
+                            Para ti y los 3 patas de tu mesa: comida peruana para la junta más los 4 frascos artesanales (<strong>Tranqui, Sabrosa, Atrevida y Extrema</strong>) con los nombres de tu grupo.
+                        </p>
+                    </div>
+                    <div class="md:col-span-4 text-center">
+                        <div class="bg-brand-yellow border-3 border-brand-black rounded-2xl p-5 sticker-shadow-sm transform rotate-2">
+                            <span class="text-4xl block mb-1">🏆</span>
+                            <span class="font-display text-2xl uppercase block leading-none">1 Mesa Ganadora</span>
+                            <span class="text-xs font-extrabold text-brand-black mt-1 block">4 patas = 4 frascos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <div class="bg-zinc-900 border-2 border-zinc-700 rounded-2xl p-6 text-center">
+                    <span class="w-10 h-10 bg-brand-yellow text-brand-black font-display text-xl rounded-xl inline-flex items-center justify-center mb-3">1</span>
+                    <h4 class="font-extrabold text-lg text-white mb-1">Haz el Mini-Test</h4>
+                    <p class="text-xs sm:text-sm text-zinc-400">Descubre cuál es tu nivel de ají limo y asigna tu asiento.</p>
+                </div>
+                <div class="bg-zinc-900 border-2 border-zinc-700 rounded-2xl p-6 text-center">
+                    <span class="w-10 h-10 bg-brand-orange text-brand-black font-display text-xl rounded-xl inline-flex items-center justify-center mb-3">2</span>
+                    <h4 class="font-extrabold text-lg text-white mb-1">Arma tu Mesa de patas</h4>
+                    <p class="text-xs sm:text-sm text-zinc-400">Comparte tu código con 3 patas para llenar los 4 lugares.</p>
+                </div>
+                <div class="bg-zinc-900 border-2 border-zinc-700 rounded-2xl p-6 text-center">
+                    <span class="w-10 h-10 bg-brand-red text-white font-display text-xl rounded-xl inline-flex items-center justify-center mb-3">3</span>
+                    <h4 class="font-extrabold text-lg text-white mb-1">Ya estás participando</h4>
+                    <p class="text-xs sm:text-sm text-zinc-400">Al completar los 4 asientos, tu mesa queda lista para el sorteo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+    8. NUESTRA ONDA / MISIÓN, VISIÓN Y VALORES (AL FINAL)
+    ====================================================================== -->
+    <section id="identidad" class="py-16 sm:py-24 bg-brand-cream text-brand-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="bg-brand-red text-white font-black text-xs uppercase tracking-widest px-3 py-1 rounded-full">
+                    Nuestra Esencia
+                </span>
+                <h2 class="font-display text-4xl sm:text-5xl uppercase mt-3 mb-4 text-brand-black">
+                    Nuestra onda
+                </h2>
+                <p class="text-base sm:text-lg text-zinc-700 font-medium leading-relaxed">
+                    Somos la marca peruana de <strong>ají limo artesanal sin preservantes</strong> creada para transformar cada junta alrededor de la comida. Creemos que en una mesa de patas no todos tienen que sufrir para pasarla bien: cada quien tiene su nivel, y <strong>todos tienen un lugar en la mesa</strong>.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 sm:gap-8 mb-12">
+                <div class="bg-white rounded-3xl p-7 sm:p-8 border-3 border-brand-black sticker-shadow">
+                    <div class="w-12 h-12 bg-brand-yellow rounded-2xl border-2 border-brand-black flex items-center justify-center text-2xl mb-4">🎯</div>
+                    <h3 class="font-display text-2xl sm:text-3xl uppercase mb-3 text-brand-black">Nuestra Misión</h3>
+                    <p class="text-zinc-700 font-medium leading-relaxed">
+                        Ofrecer salsas artesanales a base de ají limo peruano en cuatro niveles claros de intensidad, permitiendo que cada persona disfrute el picante a su manera sin que opaque el sabor de sus comidas ni las ganas de compartir entre amigos.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-7 sm:p-8 border-3 border-brand-black sticker-shadow">
+                    <div class="w-12 h-12 bg-brand-red text-white rounded-2xl border-2 border-brand-black flex items-center justify-center text-2xl mb-4">🚀</div>
+                    <h3 class="font-display text-2xl sm:text-3xl uppercase mb-3 text-brand-black">Nuestra Visión</h3>
+                    <p class="text-zinc-700 font-medium leading-relaxed">
+                        Convertirnos en el ají oficial de las reuniones y mesas jóvenes del Perú, liderando la categoría artesanal con autenticidad, innovación en sabores nativos y experiencias que celebren la amistad real.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-brand-black text-white rounded-3xl p-6 sm:p-10 border-4 border-brand-black">
+                <h3 class="font-display text-2xl sm:text-3xl uppercase text-center text-brand-yellow mb-8">
+                    Nuestros Valores Clave
+                </h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="bg-zinc-900 border border-zinc-700 rounded-2xl p-5">
+                        <span class="text-2xl mb-2 block">🌿</span>
+                        <h4 class="font-extrabold text-lg text-brand-green mb-1">Autenticidad</h4>
+                        <p class="text-xs sm:text-sm text-zinc-300">Receta casera con ají limo real, sin preservantes ni sabores artificiales.</p>
+                    </div>
+                    <div class="bg-zinc-900 border border-zinc-700 rounded-2xl p-5">
+                        <span class="text-2xl mb-2 block">🤝</span>
+                        <h4 class="font-extrabold text-lg text-brand-yellow mb-1">Complicidad entre Patas</h4>
+                        <p class="text-xs sm:text-sm text-zinc-300">Convertimos cualquier piqueo o almuerzo en un momento de risas y unión.</p>
+                    </div>
+                    <div class="bg-zinc-900 border border-zinc-700 rounded-2xl p-5">
+                        <span class="text-2xl mb-2 block">🍽️</span>
+                        <h4 class="font-extrabold text-lg text-brand-orange mb-1">Inclusión de Gustos</h4>
+                        <p class="text-xs sm:text-sm text-zinc-300">Desde el que recién empieza hasta el más bravo: nadie se queda fuera.</p>
+                    </div>
+                    <div class="bg-zinc-900 border border-zinc-700 rounded-2xl p-5">
+                        <span class="text-2xl mb-2 block">🔥</span>
+                        <h4 class="font-extrabold text-lg text-brand-red mb-1">Sabor Artesanal</h4>
+                        <p class="text-xs sm:text-sm text-zinc-300">Elaborado a pedido para realzar cada plato peruano sin opacarlo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Unirse con código -->
+    <div id="join-modal" class="fixed inset-0 z-50 bg-black/80 hidden items-center justify-center p-4">
+        <div class="bg-brand-cream text-brand-black border-4 border-brand-black rounded-3xl p-6 max-w-md w-full sticker-shadow-yellow">
+            <h3 class="font-display text-3xl uppercase mb-2">Unirme con código</h3>
+            <p class="text-sm text-zinc-700 font-medium mb-4">Ingresa el código de la mesa de tu pata para sumarte.</p>
+            <input id="join-code-input" type="text" placeholder="Ej. #123455" class="w-full px-4 py-3 rounded-xl border-2 border-brand-black font-mono font-bold mb-4">
+            <div class="flex gap-3 justify-end">
+                <button onclick="closeJoinModal()" class="px-4 py-2.5 rounded-xl font-bold border-2 border-brand-black cursor-pointer">Cancelar</button>
+                <button onclick="confirmJoinCode()" class="px-5 py-2.5 rounded-xl font-black bg-brand-red text-white cursor-pointer">Entrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const quizAnswers = [null, null, null];
+        let mesaCode = '#123455';
+        let mesaSeats = [
+            { name: 'Tú (Capitán)', level: 'SABROSA' },
+            { name: null, level: null },
+            { name: null, level: null },
+            { name: null, level: null }
+        ];
+
+        const levelMeta = {
+            TRANQUI: { badge: 'bg-brand-green text-brand-black', icon: '🌶️', desc: 'Suave y fresco, ideal para empezar.' },
+            SABROSA: { badge: 'bg-brand-yellow text-brand-black', icon: '🌶️🌶️', desc: 'Equilibrio criollo que nunca falla.' },
+            ATREVIDA: { badge: 'bg-brand-orange text-white', icon: '🌶️🌶️🌶️', desc: 'Carácter y picor para los que buscan más.' },
+            EXTREMA: { badge: 'bg-brand-red text-white', icon: '🌶️🌶️🌶️🌶️', desc: 'Fuego puro para valientes de verdad.' }
+        };
+
+        function setQuizAnswer(qIndex, score, btn) {
+            quizAnswers[qIndex] = score;
+            document.querySelectorAll(`.quiz-btn-${qIndex}`).forEach(el => {
+                el.classList.remove('bg-brand-yellow', 'text-brand-black');
+            });
+            btn.classList.add('bg-brand-yellow', 'text-brand-black');
+        }
+
+        function calculateQuiz() {
+            if (quizAnswers.includes(null)) {
+                showToast('Responde las 3 preguntas del Mini-Test.');
+                return;
+            }
+            const avg = quizAnswers.reduce((a, b) => a + b, 0) / quizAnswers.length;
+            let level = 'SABROSA';
+            if (avg <= 1.5) level = 'TRANQUI';
+            else if (avg <= 2.5) level = 'SABROSA';
+            else if (avg <= 3.4) level = 'ATREVIDA';
+            else level = 'EXTREMA';
+
+            const name = document.getElementById('player-name-input').value.trim() || 'Tú (Capitán)';
+            mesaSeats[0] = { name, level };
+            renderMesa();
+
+            const box = document.getElementById('quiz-result');
+            document.getElementById('quiz-result-title').textContent = `${level} ${levelMeta[level].icon}`;
+            document.getElementById('quiz-result-desc').textContent = `${name}, ${levelMeta[level].desc}`;
+            box.classList.remove('hidden');
+            showToast(`Tu nivel es ${level}`);
+        }
+
+        function renderMesa() {
+            const container = document.getElementById('mesa-seats');
+            container.innerHTML = mesaSeats.map((seat, idx) => {
+                if (!seat.name) {
+                    return `
+                        <div class="bg-zinc-900/70 border-2 border-dashed border-zinc-700 rounded-3xl p-6 flex flex-col items-center justify-center text-center min-h-[180px]">
+                            <span class="text-xs font-black uppercase text-zinc-500">Asiento ${idx + 1}</span>
+                            <p class="font-display text-2xl text-zinc-400 mt-1">Vacío</p>
+                            <span class="text-xs text-zinc-500 mt-1">Suma a un pata abajo</span>
+                        </div>
+                    `;
+                }
+                const meta = levelMeta[seat.level] || levelMeta.SABROSA;
+                return `
+                    <div class="bg-zinc-900 border-2 border-zinc-700 rounded-3xl p-6 flex flex-col justify-between min-h-[180px]">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-black uppercase text-zinc-400">Asiento ${idx + 1}</span>
+                            <span class="${meta.badge} text-xs font-black px-3 py-1 rounded-full">${seat.level}</span>
+                        </div>
+                        <div class="my-4">
+                            <h3 class="font-display text-3xl uppercase text-white">${seat.name}</h3>
+                            <p class="text-xs text-zinc-400 mt-1">${meta.icon} ${meta.desc}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addPataToMesa() {
+            const nameInput = document.getElementById('pata-name');
+            const levelInput = document.getElementById('pata-level');
+            const name = nameInput.value.trim();
+            if (!name) {
+                showToast('Escribe el nombre de tu pata.');
+                return;
+            }
+            const emptyIndex = mesaSeats.findIndex(s => !s.name);
+            if (emptyIndex === -1) {
+                showToast('¡La mesa de 4 patas ya está completa!');
+                return;
+            }
+            mesaSeats[emptyIndex] = { name, level: levelInput.value };
+            nameInput.value = '';
+            renderMesa();
+            showToast(`${name} se sumó a la Mesa de patas.`);
+        }
+
+        function copyFakeLink() {
+            const input = document.getElementById('fake-url-input');
+            navigator.clipboard?.writeText(input.value).catch(() => {});
+            showToast('¡Enlace copiado al portapapeles!');
+        }
+
+        function copyMesaCode() {
+            navigator.clipboard?.writeText(mesaCode).catch(() => {});
+            showToast(`Código ${mesaCode} copiado.`);
+        }
+
+        function openJoinModal() {
+            const m = document.getElementById('join-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeJoinModal() {
+            const m = document.getElementById('join-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function confirmJoinCode() {
+            const raw = document.getElementById('join-code-input').value.trim();
+            if (!raw) {
+                showToast('Ingresa un código válido.');
+                return;
+            }
+            mesaCode = raw.startsWith('#') ? raw : `#${raw}`;
+            document.getElementById('mesa-code-display').textContent = mesaCode;
+            document.getElementById('hero-mesa-code').textContent = mesaCode;
+            closeJoinModal();
+            document.getElementById('mesa-virtual').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Conectado a la mesa ${mesaCode}`);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2500);
+        }
+
+        function selectLevelPreview(level) {
+            document.getElementById('pata-level').value = level.toUpperCase();
+            showToast('Nivel seleccionado: ' + level.toUpperCase());
+        }
+
+        renderMesa();
+    </script>
+</body>
+</html>
